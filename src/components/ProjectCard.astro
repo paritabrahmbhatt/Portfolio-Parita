@@ -1,0 +1,33 @@
+---
+import { Image } from 'astro:assets';
+import T from './T.astro';
+import Links from './Links.astro';
+import Steps from './Steps.astro';
+import { path, type loadProjects } from '../lib/content';
+
+interface Props { project: Awaited<ReturnType<typeof loadProjects>>[number] }
+const { id, data: p } = Astro.props.project;
+---
+<li class="card" id={`project-${id}`}>
+  <article>
+    {p.image ? (
+      <div class="art shot"><Image src={p.image} alt={p.imageAlt!} widths={[360, 640, 960]} sizes="(min-width: 60rem) 26rem, 92vw" /></div>
+    ) : p.steps.length > 0 && <div class="art"><Steps steps={p.steps} /></div>}
+    <div class="text">
+      <p class="kind">{p.kind}</p>
+      <h3><a href={path(`projects/${id}/`)}>{p.title}</a></h3>
+      <p>{p.summary}</p>
+      <details>
+        <summary>Methods, data and limits</summary>
+        <dl>
+          <dt>Question</dt><dd><T v={p.question} /></dd>
+          <dt>Methods</dt><dd><ul>{p.methods.map((m) => <li><T v={m} /></li>)}</ul></dd>
+          {p.data && <><dt>Data</dt><dd><T v={p.data} /></dd></>}
+          {p.reproducibility && <><dt>Reproducibility</dt><dd><T v={p.reproducibility} /></dd></>}
+          {p.limitations.length > 0 && <><dt>Limits</dt><dd><ul>{p.limitations.map((m) => <li><T v={m} /></li>)}</ul></dd></>}
+        </dl>
+      </details>
+      <Links links={p.links} about={p.title} />
+    </div>
+  </article>
+</li>

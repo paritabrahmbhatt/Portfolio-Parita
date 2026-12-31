@@ -1,0 +1,199 @@
+---
+import { Image } from 'astro:assets';
+import portrait from '../assets/portrait.jpg';
+import Base from '../layouts/Base.astro';
+import Section from '../components/Section.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import Links from '../components/Links.astro';
+import Place from '../components/Place.astro';
+import T from '../components/T.astro';
+import { load, loadProfile, loadProjects, path } from '../lib/content';
+
+const profile = await loadProfile();
+const projects = await loadProjects();
+const byOrder = (a: { data: { order: number } }, b: { data: { order: number } }) => a.data.order - b.data.order;
+const interests = (await load('interests', 'question')).sort(byOrder);
+const education = (await load('education', 'degree')).sort(byOrder);
+const experience = (await load('experience', 'role')).sort(byOrder);
+const publications = await load('publications', 'title');
+const service = (await load('service', 'title')).sort(byOrder);
+const talks = await load('talks', 'title');
+const titles = new Map(projects.map((p) => [p.id, p.data.title]));
+
+const certifications = (await load('certifications', 'title')).sort(byOrder);
+const mainCerts = certifications.filter((c) => c.data.main);
+const moreCerts = certifications.filter((c) => !c.data.main);
+const hasTeaching = service.some((s) => s.data.kind === 'Teaching');
+
+// The page follows this order. A section with nothing to show leaves the page and the navigation together.
+const nav = [
+  { id: 'education', label: 'Education', on: education.length },
+  { id: 'experience', label: 'Experience', on: experience.length },
+  { id: 'projects', label: 'Projects', on: projects.length },
+  { id: 'research', label: 'Interests', on: interests.length },
+  { id: 'publications', label: 'Publications', on: publications.length },
+  { id: 'talks', label: 'Talks', on: talks.length },
+  { id: 'certifications', label: 'Certifications', on: certifications.length },
+  { id: 'teaching', label: hasTeaching ? 'Teaching' : 'Volunteering', on: service.length },
+  { id: 'contact', label: 'Contact', on: 1 },
+].filter((n) => n.on);
+---
+<Base title={`${profile.name}: academic portfolio`} description={profile.lens} nav={nav}>
+  <div class="hero">
+    <div class="wrap">
+      <div class="intro">
+        <div class="who">
+          <Image class="portrait" src={portrait} alt={`Portrait of ${profile.name}`} width={176} height={176} densities={[1, 2, 3]} loading="eager" fetchpriority="high" />
+          <div>
+            <h1>{profile.name}</h1>
+            {profile.location && <Place v={profile.location} />}
+          </div>
+        </div>
+        <p class="lens">{profile.lens}</p>
+        {profile.bio.map((b) => <p>{b}</p>)}
+        {profile.availability.show && profile.availability.text && <p><T v={profile.availability.text} /></p>}
+        <Links links={[...profile.links, { label: 'Email', url: `mailto:${profile.email}` }]} />
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <Section id="education" title="Education">
+      <ul class="rows">
+        {education.map(({ data: e }) => (
+          <li>
+            <p class="initials" aria-hidden="true">{e.initials}</p>
+            <div>
+              <div class="line"><h3><T v={e.degree} /></h3>{e.dates && <p class="when"><T v={e.dates} /></p>}</div>
+              <p><T v={e.institution} /></p>
+              {e.focus && <p><T v={e.focus} /></p>}
+              {e.advisor && <p>Advisor: <T v={e.advisor} /></p>}
+              {e.thesis && <p>Thesis or capstone: <T v={e.thesis} /></p>}
+              {e.coursework.length > 0 && <p class="quiet">Relevant coursework: {e.coursework.map((c, i) => <>{i > 0 && '; '}<T v={c} /></>)}</p>}
+              {e.honors.map((h) => <p><T v={h} /></p>)}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </Section>
+
+    <Section id="experience" title="Work experience">
+      <ul class="rows">
+        {experience.map(({ data: e }) => (
+          <li>
+            <p class="initials" aria-hidden="true">{e.initials}</p>
+            <div>
+              <div class="line"><h3>{e.role}</h3><p class="when">{e.dates}</p></div>
+              <p>{e.organization}</p>
+              {e.earlier && <p class="quiet">Before that: {e.earlier}</p>}
+              <p class="quiet">{e.scope}</p>
+              {e.points.length > 0 && (
+                <details>
+                  <summary>What the work involved<span class="sr">: {e.role}</span></summary>
+                  <ul>{e.points.map((p) => <li><T v={p} /></li>)}</ul>
+                  {e.governance && <p>Data governance: <T v={e.governance} /></p>}
+                </details>
+              )}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </Section>
+
+    <Section id="projects" title="Projects">
+      <ul class="cards">{projects.map((p) => <ProjectCard project={p} />)}</ul>
+    </Section>
+
+    <Section id="research" title="Research interests">
+      <ul class="interests">
+        {interests.map(({ data: i }) => (
+          <li>
+            <h3>{i.title}</h3>
+            <p><T v={i.question} /></p>
+            {i.evidence && <p class="quiet"><T v={i.evidence} /></p>}
+            {i.projects.some((id) => titles.has(id)) && (
+              <ul class="related">{i.projects.filter((id) => titles.has(id)).map((id) => <li><a href={path(`projects/${id}/`)}>{titles.get(id)}</a></li>)}</ul>
+            )}
+          </li>
+        ))}
+      </ul>
+    </Section>
+
+    {publications.length > 0 && (
+      <Section id="publications" title="Publications and working papers">
+        <ul class="rows plain">
+          {publications.map(({ data: p }) => (
+            <li>
+              <div>
+                <div class="line"><h3><T v={p.title} /></h3><p class="when">{p.status}{p.year && <>, <T v={p.year} /></>}</p></div>
+                <p><T v={p.authors} /></p>
+                {p.venue && <p class="quiet"><T v={p.venue} /></p>}
+                {p.abstract && <details><summary>Abstract</summary><p><T v={p.abstract} /></p></details>}
+                {p.bibtex && <details><summary>BibTeX</summary><pre tabindex="0">{p.bibtex}</pre></details>}
+                <Links links={p.links} about={p.title} />
+              </div>
+            </li>
+          ))}
+        </ul>
+      </Section>
+    )}
+
+    {talks.length > 0 && (
+      <Section id="talks" title="Talks">
+        <ul class="rows plain">
+          {talks.map(({ data: t }) => (
+            <li>
+              <div>
+                <div class="line"><h3><T v={t.title} /></h3>{t.date && <p class="when"><T v={t.date} /></p>}</div>
+                <p class="quiet">{t.kind}, <T v={t.where} /></p>
+                <Links links={t.links} about={t.title} />
+              </div>
+            </li>
+          ))}
+        </ul>
+      </Section>
+    )}
+
+    {certifications.length > 0 && (
+      <Section id="certifications" title="Certifications">
+        <ul class="certs">
+          {mainCerts.map(({ data: c }) => (
+            <li>
+              <h3>{c.url ? <a href={c.url}><T v={c.title} /></a> : <T v={c.title} />}</h3>
+              <p class="quiet">{c.issuer}{c.dates && <>, <span class="when"><T v={c.dates} /></span></>}</p>
+            </li>
+          ))}
+        </ul>
+        {moreCerts.length > 0 && (
+          <details>
+            <summary>More courses</summary>
+            <ul>{moreCerts.map(({ data: c }) => <li><T v={c.title} /> <span class="quiet">({c.issuer})</span></li>)}</ul>
+          </details>
+        )}
+      </Section>
+    )}
+
+    {service.length > 0 && (
+      <Section id="teaching" title={hasTeaching ? 'Teaching and volunteering' : 'Volunteering'}>
+        <ul class="rows plain">
+          {service.map(({ data: s }) => (
+            <li>
+              <div>
+                <div class="line"><h3><T v={s.title} /></h3>{s.dates && <p class="when"><T v={s.dates} /></p>}</div>
+                <p><T v={s.where} /></p>
+                <p class="quiet"><T v={s.detail} /></p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </Section>
+    )}
+
+    <Section id="contact" title="Contact">
+      <p class="email"><a href={`mailto:${profile.email}`}>{profile.email}</a></p>
+      {profile.location && <Place v={profile.location} />}
+      <p>Questions about the work or a possible collaboration are welcome.</p>
+      {profile.officeHours && <p>Meetings: <T v={profile.officeHours} /></p>}
+    </Section>
+  </div>
+</Base>

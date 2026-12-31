@@ -1,0 +1,7 @@
+---
+// Prints text. In drafts, a [VERIFY / ADD] marker is highlighted.
+interface Props { v?: string }
+const { v = '' } = Astro.props;
+const m = v.match(/^(.*?)(\[VERIFY[^\]]*\])(.*)$/s);
+---
+{m ? <Fragment>{m[1]}<mark class="todo"><b>{m[2]}</b>{m[3]}</mark></Fragment> : v}

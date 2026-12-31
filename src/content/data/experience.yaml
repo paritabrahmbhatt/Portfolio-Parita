@@ -1,0 +1,59 @@
+- id: credit-union
+  order: 1
+  role: Database Architect I
+  organization: Sharonview Federal Credit Union
+  initials: SFCU
+  dates: Feb 2025 – Present
+  earlier: Database Architect Intern, Jul 2024 – Feb 2025
+  scope: Data pipelines, warehouse loads and predictive modeling in a federally regulated institution.
+  points:
+    - Led a project across six teams to forecast member attrition three months ahead.
+    - Built Python, SSIS and Apache Airflow pipelines that join data from separate source systems.
+    - Added automated validation, monitoring and alerts, so incomplete loads are caught before anyone analyzes the data.
+  governance: Versioning, access controls and documentation that meet National Credit Union Administration (NCUA) and internal requirements.
+- id: workforce
+  order: 2
+  role: Workforce Data Scientist
+  organization: South Carolina Department of Employment and Workforce
+  initials: DEW
+  dates: May 2024 – Jul 2024
+  scope: Validation and forecasting for state employment records used in policy reporting.
+  points:
+    - Wrote SQL validation and R audit scripts covering more than 3 million records.
+    - Documented the checks as procedures so other analysts could rerun them.
+    - Built seasonal employment forecasts with linear and beta regression.
+- id: research-lab
+  order: 3
+  role: Research Lab Specialist
+  organization: Department of Environmental Engineering and Earth Sciences, Clemson University
+  initials: CU
+  dates: Nov 2023 – May 2024
+  scope: Forecasting methane production from two years of wastewater treatment plant data.
+  points:
+    - Built and compared ten predictive models with scikit-learn, Keras and TensorFlow.
+    - Screened input variables with Pearson and Spearman correlation.
+    - Combined the three best-performing models in an ensemble.
+    - Built eight Tableau dashboards showing how operating variables affect gas production.
+- id: global-engagement
+  order: 4
+  role: Graduate Student Assistant
+  organization: Office of Global Engagement, Clemson University
+  initials: CU
+  dates: Feb 2022 – Dec 2023
+  scope: Records, reporting and analysis for the university's international office.
+  points:
+    - Managed the records database for more than 5,000 international students, scholars and faculty.
+    - Built an interactive Tableau dashboard over ten years of office data.
+    - Automated the cleaning of 2023 international admissions data in Python.
+    - Diagnosed a recurring IT problem with Pareto analysis and analysis of variance (ANOVA).
+  governance: Student records handled under the Family Educational Rights and Privacy Act (FERPA).
+- id: sigma
+  order: 5
+  role: Data Analyst Intern
+  organization: Sigma Mechotronics Inc. Ltd., Ahmedabad, India
+  initials: SM
+  dates: Jan 2020 – Dec 2021
+  scope: Statistical models and visualizations to support engineering decisions.
+  points:
+    - Defined a new key performance indicator for operations.
+    - Prepared data, engineered features and built statistical models.

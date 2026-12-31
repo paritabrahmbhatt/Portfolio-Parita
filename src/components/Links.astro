@@ -1,0 +1,16 @@
+---
+import { isMissing, path } from '../lib/content';
+interface Props { links: { label: string; url: string }[]; about?: string }
+const { links, about } = Astro.props;
+---
+{links.length > 0 && (
+  <ul class="links">
+    {links.map((l) => (
+      <li>
+        {isMissing(l.url)
+          ? <span class="missing" title={l.url}>{l.label} <mark class="todo">add</mark></span>
+          : <a href={path(l.url)}>{l.label}{about && <span class="sr">: {about}</span>}</a>}
+      </li>
+    ))}
+  </ul>
+)}

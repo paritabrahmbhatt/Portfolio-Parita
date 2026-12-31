@@ -1,0 +1,65 @@
+---
+import '@fontsource-variable/atkinson-hyperlegible-next/index.css';
+import '../styles/site.css';
+import { DRAFT, loadProfile, path } from '../lib/content';
+
+interface Props { title: string; description: string; nav?: { id: string; label: string }[] }
+const { title, description, nav = [] } = Astro.props;
+const profile = await loadProfile();
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.name,
+  url: new URL(path(''), Astro.site).href,
+  sameAs: profile.links.map((l) => l.url).filter((u) => u.startsWith('https://')),
+};
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href={path('favicon.svg')} />
+    <meta name="theme-color" content="#17335c" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    {DRAFT && <meta name="robots" content="noindex" />}
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(person).replace(/</g, '\\u003c')} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    {DRAFT && <aside class="draft-bar" aria-label="Draft notice">Draft view. Highlighted items are missing and will not appear on the live site.</aside>}
+    <header class="top">
+      <div class="wrap">
+        <a class="brand" href={path('')}>{profile.name}</a>
+        {nav.length > 0 && (
+          <>
+            <button type="button" class="menu" aria-expanded="false" aria-controls="nav"><span class="sr">Sections, now at </span><span data-current>Menu</span></button>
+            <nav id="nav" aria-label="Sections">
+              <ul>{nav.map((n) => <li><a href={`#${n.id}`}>{n.label}</a></li>)}</ul>
+            </nav>
+          </>
+        )}
+      </div>
+    </header>
+    <main id="main" tabindex="-1"><slot /></main>
+    <footer class="foot">
+      <div class="wrap">
+        <p>© 2026 {profile.name}. All rights reserved.</p>
+        {profile.industrySite && (
+          <p>{profile.industrySite.startsWith('http')
+            ? <a href={profile.industrySite}>Industry and engineering work</a>
+            : <mark class="todo">Industry and engineering work: add URL</mark>}</p>
+        )}
+      </div>
+    </footer>
+    <script>import '../lib/page.ts';</script>
+  </body>
+</html>

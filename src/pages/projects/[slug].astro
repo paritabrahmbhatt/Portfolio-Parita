@@ -1,0 +1,56 @@
+---
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Links from '../../components/Links.astro';
+import T from '../../components/T.astro';
+import Steps from '../../components/Steps.astro';
+import { loadProjects, path } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const all = await loadProjects();
+  return all.map((project, i) => ({
+    params: { slug: project.id },
+    props: { project, next: all[(i + 1) % all.length] },
+  }));
+}
+
+const { project, next } = Astro.props;
+const p = project.data;
+const { Content } = await render(project.entry);
+const hasBody = Boolean(project.entry.body?.trim());
+---
+<Base title={`${p.title} | Parita Brahmbhatt`} description={p.summary}>
+  <article class="project">
+    <div class="hero">
+      <div class="wrap">
+        <div class="intro">
+          <p><a href={`${path('')}#projects`}>All projects</a></p>
+          <h1>{p.title}</h1>
+          <p class="lens">{p.summary}</p>
+          <Links links={p.links} about={p.title} />
+        </div>
+      </div>
+    </div>
+    <div class="wrap detail">
+      <dl class="facts">
+        <dt>Type</dt><dd>{p.kind}</dd>
+        {p.context && <><dt>Context</dt><dd><T v={p.context} /></dd></>}
+        {p.period && <><dt>Period</dt><dd><T v={p.period} /></dd></>}
+        {p.role && <><dt>My role</dt><dd><T v={p.role} /></dd></>}
+        <dt>Tools</dt><dd>{p.tools.join(', ')}</dd>
+      </dl>
+      <div class="prose">
+        {!p.image && p.steps.length > 0 && <div class="art"><Steps steps={p.steps} /></div>}
+        {p.image && <Image src={p.image} alt={p.imageAlt!} widths={[480, 800, 1200]} sizes="(min-width: 60rem) 46rem, 92vw" />}
+        <h2>Question</h2><p>{p.question}</p>
+        <h2>Methods</h2><ul>{p.methods.map((m) => <li><T v={m} /></li>)}</ul>
+        {hasBody && <Content />}
+        {p.data && <><h2>Data</h2><p><T v={p.data} /></p></>}
+        {p.reproducibility && <><h2>Reproducibility</h2><p><T v={p.reproducibility} /></p></>}
+        {p.limitations.length > 0 && <><h2>Limits</h2><ul>{p.limitations.map((m) => <li><T v={m} /></li>)}</ul></>}
+        <p class="next">Next project: <a href={path(`projects/${next.id}/`)}>{next.data.title}</a></p>
+      </div>
+    </div>
+  </article>
+</Base>

@@ -1,0 +1,11 @@
+# Add only real items, and give each its true status.
+# In BibTeX, use a block scalar:  bibtex: |
+- id: pub-1
+  title: "[VERIFY / ADD] paper or working paper title"
+  authors: "[VERIFY / ADD] authors in published order"
+  venue: "[VERIFY / ADD] venue"
+  year: "[VERIFY / ADD] year"
+  status: Working paper
+  abstract: "[VERIFY / ADD] abstract, shown when the reader opens it"
+  links:
+    - { label: PDF, url: "[VERIFY / ADD] URL" }

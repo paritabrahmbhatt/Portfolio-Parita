@@ -1,0 +1,5 @@
+---
+// A project without a picture shows its method as a short chain of steps.
+interface Props { steps: string[] }
+---
+<ol class="steps">{Astro.props.steps.map((s) => <li>{s}</li>)}</ol>

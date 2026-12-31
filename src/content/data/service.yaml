@@ -1,0 +1,28 @@
+- id: teaching-1
+  order: 1
+  kind: Teaching
+  title: "[VERIFY / ADD] university teaching, with your role"
+  where: "[VERIFY / ADD] institution"
+  dates: "[VERIFY / ADD] terms"
+  detail: "[VERIFY / ADD] responsibilities and class size"
+- id: rural-education
+  order: 3
+  kind: Service
+  title: Volunteer, rural education
+  where: "All India Rural Empowerment Program, Ahmedabad, India"
+  dates: Aug – Dec 2021
+  detail: Taught mathematics to primary school students and helped run education camps in rural villages.
+- id: evidyaloka
+  order: 4
+  kind: Service
+  title: Volunteer content developer
+  where: eVidyaloka Trust, remote
+  dates: Aug – Dec 2020
+  detail: Designed 46 mathematics worksheets and concept summaries for high school students.
+- id: feed-and-seed
+  order: 2
+  kind: Service
+  title: Volunteer, Feed and Seed
+  where: Clemson University Center for Student Leader Development
+  dates: Aug 2023
+  detail: Prepared fresh-food boxes for families in Upstate South Carolina.

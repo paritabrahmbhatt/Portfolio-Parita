@@ -1,0 +1,34 @@
+- id: phd
+  initials: PhD
+  order: 1
+  degree: "[VERIFY / ADD] PhD, field"
+  institution: "[VERIFY / ADD] institution"
+  dates: "[VERIFY / ADD] dates"
+  focus: "[VERIFY / ADD] research area"
+  advisor: "[VERIFY / ADD] advisor or lab"
+- id: ms
+  order: 2
+  degree: Master of Science, Computer Science
+  institution: Clemson University, South Carolina, USA
+  initials: CU
+  dates: Jan 2022 – Dec 2023
+  focus: "[VERIFY / ADD] specialization, if official"
+  coursework:
+    - Artificial Intelligence
+    - Statistical Methods I
+    - Introduction to Statistical Computing
+    - Software Architecture
+    - Security in Emerging Systems
+    - Human and Computer Interaction
+- id: undergraduate
+  order: 3
+  degree: Bachelor of Engineering, Electronics and Communication Engineering
+  institution: Government Engineering College, Gandhinagar (Gujarat Technological University), India
+  initials: GTU
+  dates: Aug 2017 – Jul 2021
+  thesis: "[VERIFY / ADD] final-year project title, or delete this line"
+  coursework:
+    - Digital Signal Processing
+    - Embedded Systems
+    - Data Communication and Networking
+    - Cyber Security

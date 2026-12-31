@@ -1,0 +1,6 @@
+# Talks and posters. The section stays off the site until there is a real one.
+- id: talk-1
+  kind: Talk
+  title: "[VERIFY / ADD] talk or poster title"
+  where: "[VERIFY / ADD] event and place"
+  date: "[VERIFY / ADD] date"

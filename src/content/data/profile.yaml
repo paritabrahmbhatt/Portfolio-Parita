@@ -1,0 +1,34 @@
+# The top of the page, contact details and footer.
+# Replace each "[VERIFY / ADD] ..." with the real value. Until then the live site leaves that item out.
+
+name: Parita Brahmbhatt
+
+# One sentence: what you work on.
+lens: I work on machine learning that people can rely on, trace and check.
+
+bio:
+  - I have built models to forecast member attrition at a credit union, seasonal employment for a state agency and gas production at a treatment plant.
+  - The questions I care about most now sit behind the model. Where did its data come from, can someone outside the team verify that, and can they do it without seeing private records?
+  - I hold a master's in computer science from Clemson University and work as a database architect.
+
+# City, state and country only.
+location: Hickory, NC, USA
+email: paritapbrahmbhatt@gmail.com
+officeHours: "[VERIFY / ADD] office hours or the best way to arrange a meeting"
+
+# An optional public note. Off by default.
+availability:
+  show: false
+  text: "[VERIFY / ADD] note text"
+
+# To add a CV, put the PDF in public/ and set url to its file name, e.g. cv.pdf
+links:
+  - { label: CV, url: "[VERIFY / ADD] current academic CV" }
+  - { label: Google Scholar, url: "[VERIFY / ADD] profile URL" }
+  - { label: ORCID, url: "[VERIFY / ADD] ORCID iD URL" }
+  - { label: GitHub, url: "https://github.com/paritabrahmbhatt" }
+  - { label: Tableau Public, url: "[VERIFY / ADD] profile URL, once its dashboards are ready to link" }
+  - { label: LinkedIn, url: "https://www.linkedin.com/in/parita-brahmbhatt-908148159/" }
+
+# One quiet footer link. Hidden until there is a real address.
+industrySite: "[VERIFY / ADD] industry portfolio URL"

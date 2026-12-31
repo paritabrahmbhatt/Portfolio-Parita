@@ -1,0 +1,81 @@
+# "main: true" puts a certificate in the main list. The rest appear under "More courses".
+- id: data-science-foundations
+  order: 1
+  main: true
+  title: "Data Science Foundations"
+  issuer: Credly badge
+  url: "https://www.credly.com/badges/07ee86ad-b256-4883-9981-a18189e50b8d/linked_in_profile"
+- id: gis
+  order: 2
+  main: true
+  title: "GIS Fundamentals Workshop Series"
+  issuer: Clemson Center for Geospatial Technologies
+  url: "https://drive.google.com/file/d/1hFhILQI97VtObgWKFwMfdvfPIndHPQzQ/view"
+- id: hipaa
+  order: 3
+  main: true
+  title: "HIPAA Training Certificate"
+  issuer: HIPAA Training.US
+  dates: 2026 – 2027
+- id: big-data
+  order: 4
+  main: true
+  title: "Introduction to Big Data"
+  issuer: Coursera
+  url: "https://www.coursera.org/account/accomplishments/certificate/D72YRXYDC3BM"
+- id: probability-r
+  order: 5
+  main: true
+  title: "Introduction to Probability and Data with R"
+  issuer: Coursera
+  url: "https://www.coursera.org/account/accomplishments/certificate/PFWKPMSPCQ62"
+- id: dplyr
+  order: 6
+  main: true
+  title: "Build Data Analysis Tools Using R and dplyr"
+  issuer: Coursera
+  url: "https://www.coursera.org/account/accomplishments/certificate/STSCZM8GUATB"
+- id: tableau
+  order: 7
+  main: true
+  title: "Fundamentals of Visualization with Tableau"
+  issuer: Coursera
+  url: "https://www.coursera.org/account/accomplishments/certificate/NLWE5FZ9DSNR"
+- id: excel
+  order: 8
+  main: true
+  title: "Excel Skills for Business: Essentials"
+  issuer: Coursera
+  url: "https://www.coursera.org/account/accomplishments/certificate/J6T3RZSTM6QX"
+- id: course-9
+  order: 9
+  title: "AI for Everyone"
+  issuer: Coursera
+- id: course-10
+  order: 10
+  title: "Python Data Structures"
+  issuer: Coursera
+- id: course-11
+  order: 11
+  title: "Programming for Everybody: Getting Started with Python"
+  issuer: Coursera
+- id: course-12
+  order: 12
+  title: "The Data Scientist's Toolbox"
+  issuer: Coursera
+- id: course-13
+  order: 13
+  title: "Python Programming Essentials"
+  issuer: Rice University
+- id: course-14
+  order: 14
+  title: "Statistics 101"
+  issuer: CognitiveClass.ai
+- id: course-15
+  order: 15
+  title: "Introduction to Data Science"
+  issuer: CognitiveClass.ai
+- id: course-16
+  order: 16
+  title: "Data Visualization"
+  issuer: Kaggle

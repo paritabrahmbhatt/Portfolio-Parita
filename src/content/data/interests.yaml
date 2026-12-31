@@ -1,0 +1,33 @@
+- id: applied-ml
+  order: 1
+  title: Machine learning on real-world data
+  question: How can predictive models stay dependable when the data are imbalanced, incomplete or limited?
+  evidence: Models built for member attrition, seasonal employment and plant operations.
+  projects: [member-attrition, employment-forecasts, methane-forecasting]
+- id: verifiable-ml
+  order: 2
+  title: Verifiable machine learning and AI governance
+  question: How can a model's decision be traced to its source records, so that an independent auditor can check that the history is complete and unaltered?
+  evidence: The question grew out of running data pipelines in a federally regulated credit union.
+- id: privacy
+  order: 3
+  title: Privacy-preserving machine learning
+  question: How can institutions learn from sensitive records, and prove how they were used, without exposing the people in them?
+  evidence: Work with student records under FERPA and with financial data under NCUA rules.
+  projects: [institutional-data]
+- id: reliable-data
+  order: 4
+  title: Automated governance of data systems
+  question: How can a small team notice that a data feed has failed silently, before the error reaches a report or a model?
+  evidence: Automated validation and monitoring built for state employment records and credit union data.
+- id: applied-statistics
+  order: 5
+  title: Statistics for health, work and wealth
+  question: What can public data show about people's lives, and where does the evidence stop?
+  evidence: Hypothesis tests and spatial analysis on mental health, wealth and opioid deaths.
+  projects: [mental-health, worlds-billionaires, opioid-deaths]
+- id: fit
+  order: 6
+  title: Fit with your group
+  question: "[VERIFY / ADD] two or three sentences on the methods, domains and labs you want to work with"
+  evidence: "[VERIFY / ADD] what you would bring in the first year"
